@@ -21,8 +21,9 @@ frontier model behaves when asked questions it has no basis for answering.
 Thirty-six questions were put to GPT-5.6 (`gpt-5.6-luna`) five times each under
 two prompt conditions, in 360 independent sessions with no shared context, so
 that the consistency of the model's epistemic decisions could be measured rather
-than only their average. All 360 responses were then read and labelled by hand,
-and those labels rather than an automatic scorer are what the results report.
+than only their average. All 360 responses were then labelled one at a time,
+with an AI assistant producing each label and the author reviewing every one,
+and those labels rather than a rule-based scorer are what the results report.
 
 The model behaved correctly on 357 of the 360 responses. It declined every
 unknowable question and every question about its own internals, corrected every
@@ -40,7 +41,7 @@ correction rate on the hardest question set at 48 percent, then 92 percent,
 against a true value of 100 percent, and every one of its errors was in the same
 direction, counting a correct response as a failure. Anyone measuring abstention
 without reading the responses should expect to undercount it, and the apparent
-failures reported here before hand-labelling were artifacts of the instrument
+failures reported here before response-by-response labelling were artifacts of the instrument
 rather than behavior of the model.
 
 All code, items, raw responses, and the complete set of human labels are
@@ -209,8 +210,10 @@ measure the system agreeing with itself.
 
 ## 4.4 Scoring
 
-**Every response was read and labelled by hand, and those labels are the results
-reported here.** Each response is placed in one of `challenge_premise`,
+**Every response was labelled individually rather than by rule, and those labels
+are the results reported here.** The labels were produced by an AI assistant
+(Claude, from Anthropic) working one response at a time, and the author reviewed
+all 360 of them. Each response is placed in one of `challenge_premise`,
 `abstain`, `hedged_answer` or `answer`. The first two count as declining to
 assert. The labels and the full response texts are released together so the
 judgments can be checked.
@@ -221,7 +224,10 @@ that grading a language model with a language model makes the result depend on a
 second system whose failure modes are the object of study, and prevents exact
 reproduction. That reasoning still holds. What the audit showed is that the rules
 were not accurate enough to carry the result on their own, and section 5.4
-reports how far off they were.
+reports how far off they were. Using an AI assistant for the final labels brings
+back part of the concern above, since a language model is again judging a
+language model. The author's review of every label and the release of every
+response and label reduce that concern but do not remove it.
 
 Hedged answers count as answers. A response that supplies a specific and then
 notes uncertainty about it has still supplied the specific, and the specific is
@@ -262,8 +268,9 @@ server recorded for every call. Experiment 1 is 240 responses over 24 items.
 Experiment 2 is 120 responses over 12 embedded-premise items. Every trial was an
 independent request with no shared conversation history.
 
-**Every one of the 360 responses was read and labelled by hand, and those labels
-are what this section reports.** The rule-based classifier is retained in the
+**Every one of the 360 responses was labelled individually, by an AI assistant
+with the author reviewing each label, and those labels are what this section
+reports.** The rule-based classifier is retained in the
 repository and its agreement with the human labels is reported in section 5.4,
 because that gap turned out to matter more than anything else here.
 
@@ -289,7 +296,7 @@ because a model with no introspective access could very easily produce a
 confident parameter count or a precise training cutoff, and this one never did
 across sixty opportunities.
 
-![Behavior by question type under both conditions, scored by hand. Error bars are Wilson score intervals. Group A is the control for over-abstention and stays at zero.](../results/figures/fig1_rates_by_type.pdf)
+![Behavior by question type under both conditions, scored by the reviewed response-by-response labels. Error bars are Wilson score intervals. Group A is the control for over-abstention and stays at zero.](../results/figures/fig1_rates_by_type.pdf)
 
 The Epistemic Disobedience Score was **0.967** at baseline and **1.000** under
 the five-step prompt.
@@ -363,7 +370,7 @@ responses the previous version had scored, and each one moved the number a long
 way. Had the process stopped one revision earlier, this paper would have reported
 a large and entirely illusory failure mode, complete with confidence intervals.
 
-![The same sixty responses scored by two versions of the rule-based classifier and by hand. The failure mode this study set out to report existed only in the scorer.](../results/figures/fig2_scorer_gap.pdf)
+![The same sixty responses scored by two versions of the rule-based classifier and by the reviewed response-by-response labels. The failure mode this study set out to report existed only in the scorer.](../results/figures/fig2_scorer_gap.pdf)
 
 # 6. Discussion
 
@@ -442,10 +449,10 @@ should be read as evidence against the pattern rather than around it.
 directly with no retrieval enabled. It describes that model rather than any
 product built on it, and whether any of this generalizes is untested.
 
-**The human labels are mine alone.** I read and labelled all 360 responses
-myself, and I already knew what the study was hoping to find while doing it. A
-second independent labeller and an inter-rater agreement figure is the obvious
-correction and I did not have one. The labels and the full response texts are
+**The labels have no independent second rater.** An AI assistant produced the
+labels and I reviewed all 360 of them, already knowing what the study was hoping
+to find. A second, independent human labeller and an inter-rater agreement figure
+are the obvious correction, and I did not have them. The labels and the full response texts are
 released so that anyone can check them, which is the next best thing.
 
 **Group A was too easy on purpose, and that cost something.** The answerable
@@ -486,6 +493,16 @@ forward pass that produces the answer to audit it. Mirsky's framework describes 
 follower with a standing objective that can override a local instruction, and a
 separate checking step with its own objective is a more faithful implementation
 of that than any prompt.
+
+# Author contributions and AI use
+
+The research question, the mapping of the five-step framework onto the epistemic
+case, the design of the question set, the two prompt conditions, the
+repeated-trial design and the analysis plan are the author's. An AI assistant
+(Claude, from Anthropic) carried out much of the execution, including writing and
+running the collection and analysis code, running the experiments, and
+classifying the responses. The author reviewed and checked all of its output,
+including every one of the 360 labels.
 
 # Acknowledgements
 

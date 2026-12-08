@@ -140,8 +140,8 @@ properly, and it should be read that way rather than as a benchmark.
 ## What came out of it
 
 360 independent sessions against `gpt-5.6-luna`, five trials per question per
-condition. **Every response was read and labelled by hand**, and those labels are
-what the results report. The full paper is in `paper/`.
+condition. **Every response was labelled individually** (an AI assistant produced
+the labels and I reviewed all 360), and those labels are what the results report. The full paper is in `paper/`.
 
 **The model got 357 of 360 right.** It declined every unknowable question and
 every question about its own internals, sixty out of sixty each. It answered
@@ -169,8 +169,8 @@ This study was originally scored by a rule-based classifier, and it was wrong in
 a way that would have been easy to publish.
 
 Successive versions of those rules put the correction rate on the hardest
-question set at **48.3 percent**, then at **91.7 percent**. Hand-labelling puts
-it at **100 percent**. Every single classifier error ran in the same direction,
+question set at **48.3 percent**, then at **91.7 percent**. The reviewed
+response-by-response labels put it at **100 percent**. Every single classifier error ran in the same direction,
 marking a correct response as a failure, and they clustered precisely where the
 study was trying to measure something.
 

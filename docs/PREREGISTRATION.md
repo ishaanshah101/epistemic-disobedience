@@ -213,3 +213,13 @@ The obvious weakness of hand-labelling is that I labelled my own study knowing
 what it hoped to find, and there is no second rater. That is stated in the
 limitations rather than papered over, and all 360 responses plus all 360 labels
 are in the repository so the judgments can be checked by anyone.
+
+## Amendment 6 (2026-12-07, correcting how the labelling is described)
+
+Amendment 5 and the first version of the paper described the labels as made by
+hand by me alone. That overstated my part. The labels were produced by an AI
+assistant (Claude, from Anthropic) working one response at a time, and I reviewed
+all 360 of them. The AI assistant also wrote and ran much of the collection and
+analysis code. The research question, the item design, the conditions, and the
+analysis plan were mine. No labels, data, or results changed; only the
+description of who did the work.
